@@ -213,12 +213,12 @@ footer{border-top:1px solid var(--line);padding:38px 0 58px;margin-top:20px}
   <div class="wrap">
     <p class="kicker">THE ENGINE</p>
     <h2>Mathematics, not presets.</h2>
-    <p>Acid Cam does not ship a folder of lookup tables. Every mode is a function: edge detection, spectral permutation, golden-ratio sharpening and temporal recursion, all derived from the same three constants and recomputed on every single frame.</p>
-    <p>The whole pipeline is C++ called directly from Dart over FFI — no bridge, no copies through a plugin layer. The camera hands over raw YUV planes and the engine writes finished pixels.</p>
+    <p>Acid Cam does not ship a folder of lookup tables or presets. Every mode is a function, recomputed on every single frame from the live image, which is why the result reacts to what is actually in front of the lens instead of being pasted on top of it.</p>
+    <p>The engine is native C++ running on the phone itself. The camera hands it the frame and it hands back finished pixels, with nothing in between and nothing leaving the device.</p>
     <div class="facts">
       <div class="fact"><b>7</b><span>real-time modes</span></div>
       <div class="fact"><b>0</b><span>frames sent anywhere</span></div>
-      <div class="fact"><b>C++</b><span>native engine over FFI</span></div>
+      <div class="fact"><b>C++</b><span>native engine, on your phone</span></div>
       <div class="fact"><b>100%</b><span>processed on device</span></div>
     </div>
   </div>
@@ -228,31 +228,31 @@ footer{border-top:1px solid var(--line);padding:38px 0 58px;margin-top:20px}
   <div class="wrap">
     <p class="kicker">THE SEVEN</p>
     <h2>Each one is a different axis.</h2>
-    <p>They are not seven variations of a look. Each mode attacks a different property of the image — geometry, frequency, spectral band, permutation, time.</p>
+    <p>They are not seven variations of one look. Each one takes hold of the image somewhere different — its shape, its detail, its colour, its movement — which is why none of them can be reached by turning up another.</p>
     <div class="modes">
-      <div class="mode"><h4>ACID</h4><p>Contrast-driven displacement along a Lissajous path. Edges travel, flat areas stay.</p></div>
-      <div class="mode"><h4>HD</h4><p>Unsharp masking with golden-ratio gain. Detail without the halo.</p></div>
-      <div class="mode"><h4>HEAT</h4><p>Red-band amplification. Skin, warmth and flame separate from everything else.</p></div>
-      <div class="mode"><h4>SPECTRUM</h4><p>Cyclic channel permutation. Red becomes blue becomes green, continuously.</p></div>
-      <div class="mode"><h4>MOTION</h4><p>Temporal recursion over redness. What changed glows; what stayed still disappears.</p></div>
-      <div class="mode"><h4>SKETCH</h4><p>Sobel gradients above a derived threshold. Black line on white paper.</p></div>
-      <div class="mode"><h4>COMIC</h4><p>Posterized bands plus hard contours. Printed-page ink, computed live.</p></div>
+      <div class="mode"><h4>ACID</h4><p>The image moves with what it sees. Edges travel, quiet areas hold still.</p></div>
+      <div class="mode"><h4>HD</h4><p>Detail comes forward without the hard outline that usually comes with it.</p></div>
+      <div class="mode"><h4>HEAT</h4><p>Warmth lifts away from the rest of the frame. Skin, flame and light separate.</p></div>
+      <div class="mode"><h4>SPECTRUM</h4><p>Colour shifts into a register the scene never had, and keeps travelling.</p></div>
+      <div class="mode"><h4>MOTION</h4><p>Whatever moves lights up. Whatever stays still falls away.</p></div>
+      <div class="mode"><h4>SKETCH</h4><p>The scene reduced to line on white paper, drawn as you move.</p></div>
+      <div class="mode"><h4>COMIC</h4><p>Flat colour and hard ink, like a printed page that keeps up with you.</p></div>
     </div>
     <div class="tira">
       <figure>
         <img src="screenshots/muestra-comic.webp" alt="A framed picture rendered as flat dark bands with hard contours">
-        <figcaption>COMIC<span>Flat bands, hard contours.</span></figcaption>
+        <figcaption>COMIC<span>Flat colour, hard ink.</span></figcaption>
       </figure>
       <figure>
         <img src="screenshots/muestra-sketch.webp" alt="The same framed picture reduced to black lines on white">
-        <figcaption>SKETCH<span>Gradients above the threshold, nothing else.</span></figcaption>
+        <figcaption>SKETCH<span>Line on white, nothing else.</span></figcaption>
       </figure>
       <figure>
         <img src="screenshots/muestra-acid.webp" alt="A decorated Christmas tree captured with Acid Cam in Acid mode">
-        <figcaption>ACID<span>Displacement driven by contrast.</span></figcaption>
+        <figcaption>ACID<span>The image moves with what it sees.</span></figcaption>
       </figure>
     </div>
-    <p style="margin-top:30px">Straight out of the phone, no retouching. The mode name sits in the corner and one button cycles through all seven. Intensity is a slider, and the modes that detect edges get a second one for the threshold.</p>
+    <p style="margin-top:30px">Straight out of the phone, no retouching. The mode name sits in the corner and one button cycles through all seven. Intensity is a slider, and some modes get a second one to tune how hard they bite.</p>
   </div>
 </section>
 
@@ -262,15 +262,15 @@ footer{border-top:1px solid var(--line);padding:38px 0 58px;margin-top:20px}
     <h2>The horizon holds.</h2>
     <div>
       <div>
-        <p>A three-axis complementary filter tracks gravity inside the phone's own frame and counter-rotates every frame to cancel hand tremor. The gyroscope is calibrated on your specific device at startup, not read from a table.</p>
-        <p>What makes it work is that the correction budget is inside the formula. The time constant is computed live from how much margin the lens lends and how fast you are actually moving, so the filter cancels the shake and lets your intentional movement through instead of fighting it.</p>
+        <p>Acid Cam reads the phone's own motion sensors and turns every frame back against your hand, so the horizon holds while you shoot. The sensors are calibrated on your specific device at startup, not read from a table.</p>
+        <p>What makes it work is that it knows the difference between your tremor and your intention. The correction adapts while you move, so the shake is cancelled and the pan you meant to make passes straight through instead of being fought.</p>
       </div>
     </div>
     <div class="facts">
       <div class="fact"><b>3 Hz</b><span>hand tremor, cancelled</span></div>
       <div class="fact"><b>0.5°</b><span>residual over a 132° sweep</span></div>
-      <div class="fact"><b>live</b><span>time constant, not a fixed value</span></div>
-      <div class="fact"><b>on-device</b><span>gyroscope calibration at startup</span></div>
+      <div class="fact"><b>live</b><span>adapts while you move</span></div>
+      <div class="fact"><b>on-device</b><span>sensor calibration at startup</span></div>
     </div>
   </div>
 </section>
@@ -295,8 +295,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 58px;margin-top:20px}
         <figcaption><b>SPECTRUM</b></figcaption>
       </figure>
     </div>
-    <p style="margin-top:30px">The same cross-stitch, two engines, both written straight to the gallery. Nothing was retouched afterwards: the permutation is computed on the frame as it arrives.</p>
-    <p>Heat and Motion are missing from this page on purpose. One reads warmth and the other reads change between frames, so neither says much in a still image — they only make sense on a live preview.</p>
+    <p style="margin-top:30px">The same cross-stitch, two engines, both written straight to the gallery. Nothing was retouched afterwards — the colour you see was computed on the frame as it arrived.</p>
+    <p>Heat and Motion are missing from this page on purpose. One works on warmth and the other on movement, so neither says much in a still image — they only make sense on a live preview.</p>
     <h2 style="font-size:26px;margin-top:58px">It adapts to your phone.</h2>
     <p>The app measures how long each frame actually takes and steps the workload down or up on its own. It does not look up your phone model — it times itself, which means it also works on a phone that does not exist yet.</p>
   </div>
